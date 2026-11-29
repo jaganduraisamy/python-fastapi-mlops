@@ -71,7 +71,7 @@ If code from a lesson warns or fails, check these first:
 ## Week 2 and later
 
 1. Rest of Advanced FastAPI (relationships, joins, votes)
-2. **Database Migration** (Alembic)
+2. **Database Migration** (Alembic), stage `05_alembic_migrations`
 3. Rest of **Testing**, then **CI/CD** (GitHub Actions). Important for MLOps
 4. Then for MLOps: Linux, Docker in depth, scikit-learn basics, MLflow, Kubernetes basics
 

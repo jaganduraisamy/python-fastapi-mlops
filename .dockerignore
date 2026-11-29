@@ -1,0 +1,7 @@
+# send nothing to the image except what is listed
+*
+!requirements.txt
+!04_advanced_fastapi
+**/.env
+**/__pycache__
+**/.pytest_cache

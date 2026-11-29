@@ -2,7 +2,7 @@
 
 My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROADMAP.md).
 
-Stages 01 to 04 are complete; 05 and 06 are planned. Each stage folder has its own README. Learning project, not production code.
+Stages 01 to 04 are complete; 05 to 07 are not complete yet. Each stage folder has its own README. Learning project, not production code.
 
 | Folder | Stage |
 |---|---|
@@ -11,8 +11,9 @@ Stages 01 to 04 are complete; 05 and 06 are planned. Each stage folder has its o
 | `02_fastapi_basics` | Routes, Pydantic, in-memory CRUD |
 | `03_database` | SQL, SQLAlchemy, PostgreSQL, k6 load test |
 | `04_advanced_fastapi` | Routers, settings, JWT |
-| `05_testing_docker` | pytest and Docker |
-| `06_mlops_serving` | `/health` and `/predict` |
+| `05_alembic_migrations` | Schema migrations with Alembic |
+| `06_testing_docker` | pytest and Docker |
+| `07_mlops_serving` | `/health` and `/predict` |
 
 ## Setup
 
