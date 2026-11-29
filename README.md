@@ -2,7 +2,7 @@
 
 My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROADMAP.md).
 
-Stages 01 to 04 are complete; 05 to 07 are not complete yet. Each stage folder has its own README. Learning project, not production code.
+Stages 01 to 05 are complete; 06 and 07 are not complete yet. Each stage folder has its own README. Learning project, not production code.
 
 | Folder | Stage |
 |---|---|

@@ -24,57 +24,45 @@ cd 05_alembic_migrations
 export DATABASE_URL=postgresql+psycopg://localhost/fastapi_alembic
 ```
 
-```bash
-alembic init alembic
-```
-
 Stage 04 settings need `SECRET_KEY`, read from `../04_advanced_fastapi/.env` (see the stage 04 README).
 
-In `alembic/env.py`, replace the line `target_metadata = None` with:
-
-```python
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parents[2] / "04_advanced_fastapi"))
-
-import models  # noqa: F401  registers the tables
-from config import settings
-from database import Base
-
-config.set_main_option("sqlalchemy.url", settings.database_url)
-target_metadata = Base.metadata
-```
-
-## Practice 1: basics
-
-Create the tables:
-
-```bash
-alembic revision --autogenerate -m "create users and posts"
-```
+## Run the migrations
 
 ```bash
 alembic upgrade head
 ```
 
-Add `views: Mapped[int] = mapped_column(server_default="0")` to `PostRow` in stage 04, then:
-
 ```bash
-alembic revision --autogenerate -m "add views to posts"
+alembic history
 ```
 
 ```bash
-alembic upgrade head
+alembic current
 ```
 
-Undo it (**deletes the data in that column**):
+`alembic check` reports whether the models and the database differ. `alembic upgrade head --sql` prints the SQL without running it.
+
+| Order | Revision | Change |
+|---|---|---|
+| 1 | `0f8698b2ea3d` | create `users` and `posts` |
+| 2 | `403212936153` | add `posts.views` |
+| 3 | `e49020898c06` | remove `posts.views` (end of the practice) |
+
+Undo the last one:
 
 ```bash
 alembic downgrade -1
 ```
 
-When finished, either remove `views` from the model, or upgrade again and add it to `PostOut`.
+A downgrade that drops a column or table **deletes the data in it**.
+
+## How this folder was created
+
+1. `alembic init alembic`
+2. In `alembic/env.py`, `target_metadata = None` was replaced with the block that loads the stage 04 models and database URL
+3. For each model change: `alembic revision --autogenerate -m "message"`, read the script, then `alembic upgrade head`
+
+To practise again, change a model in stage 04 and repeat step 3.
 
 - Read each generated script before applying it. A column rename can appear as drop plus add, which loses data.
 - `alembic current` and `alembic history` show where the database is.
