@@ -49,15 +49,13 @@ def count_vowels(text):
     """Count a, e, i, o, u in text, ignoring case."""
     count = 0
     for ch in text.lower():
-        # print("Chart => " +ch)
         if ch in "aeiou":
-            # print("Vowel => " +ch)
             count += 1
     return count
 
 
 def check():
-    assert is_palindrome("Never odd or even") is True;
+    assert is_palindrome("Never odd or even") is True
     assert is_palindrome("python") is False
     assert sum_up_to(10) == 55
     assert sum_up_to(0) == 0

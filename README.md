@@ -7,7 +7,7 @@ My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROAD
 | `00_precheck` | Setup check and warm-up exercises |
 | `01_python_basics` | Core Python |
 | `02_fastapi_basics` | Routes, Pydantic, in-memory CRUD |
-| `03_database` | SQL and SQLAlchemy |
+| `03_database` | SQL, SQLAlchemy, PostgreSQL, k6 load test |
 | `04_advanced_fastapi` | Routers, settings, JWT |
 | `05_testing_docker` | pytest and Docker |
 | `06_mlops_serving` | `/health` and `/predict` |
