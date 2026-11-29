@@ -2,6 +2,8 @@
 
 My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROADMAP.md).
 
+Stages 01 to 04 are complete; 05 and 06 are planned. Each stage folder has its own README. Learning project, not production code.
+
 | Folder | Stage |
 |---|---|
 | `00_precheck` | Setup check and warm-up exercises |
@@ -14,9 +16,29 @@ My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROAD
 
 ## Setup
 
+Needs Python 3.12+. Stages 03 and 04 also need PostgreSQL to run the server.
+
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python 00_precheck/check_setup.py
 ```
+
+## Tests
+
+Run one stage at a time, because stages reuse module names:
+
+```bash
+pytest 02_fastapi_basics
+```
+
+```bash
+pytest 03_database
+```
+
+```bash
+pytest 04_advanced_fastapi
+```
+
+The stage 03 tests need PostgreSQL running; see [its README](03_database/README.md).
