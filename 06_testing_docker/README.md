@@ -38,7 +38,9 @@ docker run --rm --name posts-api -p 127.0.0.1:8005:8000 -e SECRET_KEY=$(openssl 
 
 Open http://127.0.0.1:8005/docs. Press `Ctrl+C` to stop.
 
-## Part 4: API and PostgreSQL together (Compose)
+## Part 4 (optional): API and PostgreSQL together (Compose)
+
+Not run or verified in this repo.
 
 The image holds only the app. Compose starts it next to a separate `postgres:17` container; the API reaches it by the service name `db`, and a volume keeps the data.
 

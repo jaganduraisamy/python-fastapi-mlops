@@ -8,7 +8,7 @@
 
 ## Before you start (30 min)
 
-Your Mac has Python 3.9.6, which no longer gets security updates. Install 3.12 or newer, then:
+The Python that ships with macOS may be too old. Install 3.12 or newer, then:
 
 ```bash
 python3.12 -m venv .venv
@@ -54,7 +54,7 @@ Reference for the Python rows: the official tutorial, https://docs.python.org/3/
 
 ## MLOps bridge
 
-Add a model-serving endpoint to the same project. A stub model is fine; the point is the serving pattern.
+Add a model-serving API, kept in its own folder (`07_mlops_serving`). A stub model is fine; the point is the serving pattern.
 
 - `GET /health` for liveness checks
 - `POST /predict` with a Pydantic input and output schema
@@ -72,9 +72,16 @@ If code from a lesson warns or fails, check these first:
 
 1. Rest of Advanced FastAPI (relationships, joins, votes)
 2. **Database Migration** (Alembic), stage `05_alembic_migrations`
-3. Rest of **Testing**, then **CI/CD** (GitHub Actions). Important for MLOps
-4. Then for MLOps: Linux, Docker in depth, scikit-learn basics, MLflow, Kubernetes basics
+3. Rest of **Testing**
+4. Model serving, stage `07_mlops_serving`. This repo ends here
+
+## Scope
+
+This repo covers Python basics, API development and the groundwork for MLOps.
+
+- **Next, in a separate MLOps repo:** scikit-learn basics, MLflow tracking and model registry, pipelines, monitoring
+- **Not here:** CI/CD and Kubernetes, which I cover in [platform-engineering-playground](https://github.com/jaganduraisamy/platform-engineering-playground)
 
 ## On your profile
 
-Describe it as what it is: "Built a REST API with FastAPI, SQLAlchemy, JWT auth, tests and Docker." List only what you can explain in an interview.
+Describe it as what it is: "Built a REST API with FastAPI, SQLAlchemy, JWT auth, tests, Docker and a model-serving endpoint." List only what you can explain in an interview.
