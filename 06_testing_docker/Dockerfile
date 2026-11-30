@@ -1,18 +1,24 @@
 # Build from the repo root: docker build -f 06_testing_docker/Dockerfile -t posts-api .
-#
-# Write one instruction under each comment.
 
-# 1. Start from the python:3.12-slim image.
+# small official Python image
+FROM python:3.12-slim
 
-# 2. Set the working directory to /app.
+# later commands run in /app
+WORKDIR /app
 
-# 3. Copy only requirements.txt, then run: pip install --no-cache-dir -r requirements.txt
-#    (this layer is reused until requirements.txt changes)
+# dependencies first: this layer is reused until requirements.txt changes
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# 4. Copy the 04_advanced_fastapi folder into the working directory.
+# application code from stage 04
+COPY 04_advanced_fastapi .
 
-# 5. Create a user called app and switch to it, so the server does not run as root.
+# do not run the server as root
+RUN useradd --no-create-home app
+USER app
 
-# 6. Expose port 8000.
+# documents the port; publish it with -p
+EXPOSE 8000
 
-# 7. CMD: fastapi run main.py --host 0.0.0.0 --port 8000
+# 0.0.0.0 so the server is reachable from outside the container
+CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]

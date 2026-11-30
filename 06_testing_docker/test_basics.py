@@ -1,17 +1,6 @@
-"""pytest basics. The code under test is at the top; you write the tests.
+"""pytest basics: plain asserts, parametrize, fixtures and expected exceptions.
 
-    def test_add():
-        assert add(1, 2) == 3
-
-    @pytest.mark.parametrize("a, b, total", [(1, 2, 3), (0, 0, 0)])
-    def test_add(a, b, total): ...          # runs once per row
-
-    @pytest.fixture
-    def account():                          # a test asks for it by argument name
-        return Account(100)
-
-    with pytest.raises(ValueError):
-        int("abc")
+The code under test is at the top of the file.
 """
 
 import pytest
@@ -33,25 +22,31 @@ class Account:
         self.balance -= amount
 
 
+@pytest.fixture
+def account():
+    return Account(100)
+
+
 def test_discount():
-    """One normal case."""
-    pytest.fail("TODO")
+    assert discount(200, 25) == 150
 
 
-def test_discount_many_cases():
-    """Add a parametrize decorator: include 0% and 100%."""
-    pytest.fail("TODO")
+@pytest.mark.parametrize("percent, expected", [(0, 80), (50, 40), (100, 0)])
+def test_discount_many_cases(percent, expected):
+    assert discount(80, percent) == expected
 
 
 def test_discount_rejects_bad_percent():
-    """Use pytest.raises."""
-    pytest.fail("TODO")
+    with pytest.raises(ValueError):
+        discount(100, 101)
 
 
-def test_withdraw():
-    """Add an `account` fixture above and use it here."""
-    pytest.fail("TODO")
+def test_withdraw(account):
+    account.withdraw(30)
+    assert account.balance == 70
 
 
-def test_failed_withdraw_keeps_balance():
-    pytest.fail("TODO")
+def test_failed_withdraw_keeps_balance(account):
+    with pytest.raises(ValueError):
+        account.withdraw(101)
+    assert account.balance == 100

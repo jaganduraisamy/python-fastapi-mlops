@@ -2,7 +2,7 @@
 
 My path from Python basics to API development and MLOps. Plan: [ROADMAP.md](ROADMAP.md).
 
-Stages 01 to 05 are complete; 06 and 07 are not complete yet. Each stage folder has its own README. Learning project, not production code.
+Stages 01 to 06 are complete; 07 is not complete yet. Each stage folder has its own README. Learning project, not production code.
 
 | Folder | Stage |
 |---|---|
@@ -40,6 +40,10 @@ pytest 03_database
 
 ```bash
 pytest 04_advanced_fastapi
+```
+
+```bash
+pytest 06_testing_docker
 ```
 
 The stage 03 tests need PostgreSQL running; see [its README](03_database/README.md).

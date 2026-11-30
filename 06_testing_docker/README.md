@@ -6,7 +6,7 @@ All commands run from the repo root.
 
 ## Part 1: pytest basics
 
-Replace each `pytest.fail("TODO")` in `test_basics.py` with a real test.
+`test_basics.py` shows plain asserts, `parametrize`, a fixture and `pytest.raises`.
 
 ```bash
 pytest 06_testing_docker/test_basics.py -x
@@ -14,7 +14,7 @@ pytest 06_testing_docker/test_basics.py -x
 
 ## Part 2: test your API
 
-Write the two fixtures in `conftest.py`, then the tests in `test_api.py`. They use in-memory SQLite, so no PostgreSQL is needed.
+The fixtures are in `conftest.py`, the tests in `test_api.py`. They use in-memory SQLite, so no PostgreSQL is needed.
 
 ```bash
 pytest 06_testing_docker -v
@@ -24,7 +24,7 @@ A test that cannot fail proves nothing. Break something in the stage 04 app on p
 
 ## Part 3: one container
 
-Write the `Dockerfile` by following its comments. Start Docker first (`colima start` if you use Colima). `.dockerignore` at the repo root keeps `.env` and other files out of the image.
+The `Dockerfile` explains each step in its comments. Start Docker first (`colima start` if you use Colima). `.dockerignore` at the repo root keeps `.env` and other files out of the image.
 
 ```bash
 docker build -f 06_testing_docker/Dockerfile -t posts-api .
@@ -40,7 +40,9 @@ Open http://127.0.0.1:8005/docs. Press `Ctrl+C` to stop.
 
 ## Part 4: API and PostgreSQL together (Compose)
 
-Install once. With Homebrew this gives the `docker-compose` command:
+The image holds only the app. Compose starts it next to a separate `postgres:17` container; the API reaches it by the service name `db`, and a volume keeps the data.
+
+Docker Desktop includes `docker compose`. With Colima and Homebrew, install the `docker-compose` command once:
 
 ```bash
 brew install docker-compose

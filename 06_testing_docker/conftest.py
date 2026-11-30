@@ -1,11 +1,6 @@
 """Shared fixtures. pytest loads this file automatically.
 
-    engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
-    Base.metadata.create_all(engine)
-    app.dependency_overrides[get_db] = my_function_that_yields_a_session
-    yield TestClient(app)                    # code after yield is cleanup
+`dependency_overrides` swaps the app's database for an in-memory SQLite one.
 """
 
 import os
@@ -29,10 +24,28 @@ from main import app
 @pytest.fixture
 def client():
     """TestClient with a fresh in-memory database."""
-    pytest.fail("TODO: client fixture in conftest.py")
+    # StaticPool: one shared connection, otherwise each one gets its own empty database
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    Base.metadata.create_all(engine)
+
+    def test_db():
+        with Session(engine) as db:
+            yield db
+
+    app.dependency_overrides[get_db] = test_db
+    # no "with": the app's lifespan would try to reach the real database
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+    engine.dispose()
 
 
 @pytest.fixture
 def auth_headers(client):
     """Register, log in, return {"Authorization": "Bearer <token>"}."""
-    pytest.fail("TODO: auth_headers fixture in conftest.py")
+    email, password = "test@example.com", "test-password-123"
+    assert client.post("/users", json={"email": email, "password": password}).status_code == 201
+    response = client.post("/login", data={"username": email, "password": password})
+    assert response.status_code == 200
+    return {"Authorization": f"Bearer {response.json()['access_token']}"}
